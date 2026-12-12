@@ -11,14 +11,6 @@ print(green("--Task manager--"))
 def add_task():
     rndit = randint(1, 100)
     flag = False
-    if len(tasks) == 0:
-        for i in tasks:
-            rndit = randint(1, 100)
-            if rndit == i["id"]:
-                continue
-            else:
-                break
-
     while True: # добавление приоритетности
         priorety_value = input("Введите приоритетность задачи от 1 до 3: ")
         if priorety_value not in ["1", "2", "3"]:
