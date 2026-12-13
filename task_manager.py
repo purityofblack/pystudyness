@@ -16,7 +16,7 @@ def save_tasks(tasks):
         json.dump(tasks, f, ensure_ascii=False, indent=4)
 
 def add_task():
-    rndit = randint(1, 100)
+    new_id = 1 if len(tasks) == 0 else tasks[-1]["id"] + 1
     flag = False
     while True: # добавление приоритетности
         priorety_value = input("Введите приоритетность задачи от 1 до 3: ")
@@ -32,11 +32,11 @@ def add_task():
             continue
         else:
             break
-    tasks.append({"id":rndit,
+    tasks.append({"id":new_id,
                   "priority":int(priorety_value),
                   "task":title})
     save_tasks(tasks)
-    print(green(f"☑ Добавлена задача id:{rndit}"))
+    print(green(f"☑ Добавлена задача id:{new_id}"))
 
 def show_tasks():
     if len(tasks) == 0:
