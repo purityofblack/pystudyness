@@ -1,12 +1,19 @@
 from colorss import red, blue, yellow, green
 from random import randint
-
-tasks = [
-    # id:12345
-    # priority:3
-    # task:"задача"
-]
+import json
+FILE_NAME = "tasks_data.json"
 print(green("--Task manager--"))
+
+def load_tasks():
+    try:
+        with open(FILE_NAME, "r", encoding="utf-8") as f:
+            tasks = json.load(f)
+            return tasks
+    except FileNotFoundError:
+        return []
+def save_tasks(tasks):
+    with open(FILE_NAME, "w", encoding="utf-8") as f:
+        json.dump(tasks, f, ensure_ascii=False, indent=4)
 
 def add_task():
     rndit = randint(1, 100)
@@ -28,6 +35,7 @@ def add_task():
     tasks.append({"id":rndit,
                   "priority":int(priorety_value),
                   "task":title})
+    save_tasks(tasks)
     print(green(f"☑ Добавлена задача id:{rndit}"))
 
 def show_tasks():
@@ -55,8 +63,11 @@ def delete_task():
         print(red("Задача не найдена"))
     else:
         deleted = tasks.pop(ind_to_delete)
+        save_tasks(tasks)
         print(green(f"☑ Задача id:{deleted["id"]} успешно удалена!"))
 
+
+tasks = load_tasks()
 while True:
     chose = input("\nВыберете действие:\n1. Просмотреть задачи\n2. Добавить задачу\n3. Удалить задачу\n0. Выход\n> ")
 
