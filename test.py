@@ -1,4 +1,39 @@
-tsxt = open("111.txt", encoding="utf-8")
-print(tsxt.read(2))
-print(type(tsxt))
-tsxt.close()
+FILE_NAME = "shopping_cart.txt"
+def load_items():
+    try:
+        with open(FILE_NAME, "r", encoding="utf-8") as f:
+            cart = f.read().splitlines()
+            return cart
+    except FileNotFoundError:
+        return []
+def save_item(item):
+    with open(FILE_NAME, "a", encoding="utf-8") as f:
+        f.write(item + "\n")
+def delete_item(item):
+    editable_cart = load_items()
+    if item in editable_cart:
+        editable_cart.remove(item)
+        with open(FILE_NAME, "w", encoding="utf-8") as f:
+            for i in editable_cart:
+                f.write(i + "\n")
+    else:    
+        print("Товар для удаления не найден")
+            
+while True:
+    try:
+        choose = int(input("0 - Выход\n1 - Добавить товар\n2 - Показать список товаров\n3 - Удалить товар\n> "))
+    except ValueError:
+        print("Введите цифру (1, 2, 3)")
+        continue
+    if choose == 1:
+        save_item(input("Введите наименование: "))
+    elif choose == 2:
+        if len(load_items()) == 0:
+            print("Корзина пуста")
+        else:
+            for i in load_items():
+                print(i)
+    elif choose == 3:
+        delete_item(input("Введите точное название товара: "))
+    elif choose == 0:
+        break
