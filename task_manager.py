@@ -40,7 +40,7 @@ def add_task():
 
 def show_tasks():
     if len(tasks) == 0:
-        print(f"{red("--")} Задачи еще не добавленны")
+        print(f"{red("--")} Задачи еще не добавлены")
     else:
         sortedd = [i for i in tasks if i["priority"] == 3] + [i for i in tasks if i["priority"] == 2] + [i for i in tasks if i["priority"] == 1]
         print("\n" * 3)
@@ -59,7 +59,7 @@ def delete_task():
         if task_dict["id"] == id_to_delete:
             ind_to_delete = cur_ind
             break
-    if ind_to_delete == None:
+    if ind_to_delete is None:
         print(red("Задача не найдена"))
     else:
         deleted = tasks.pop(ind_to_delete)
@@ -69,7 +69,7 @@ def delete_task():
 
 tasks = load_tasks()
 while True:
-    chose = input("\nВыберете действие:\n1. Просмотреть задачи\n2. Добавить задачу\n3. Удалить задачу\n0. Выход\n> ")
+    chose = input("\nВыберите действие:\n1. Просмотреть задачи\n2. Добавить задачу\n3. Удалить задачу\n0. Выход\n> ")
 
     if chose == "1":
         show_tasks()
