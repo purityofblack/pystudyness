@@ -16,24 +16,29 @@ def delete_item(item):
         with open(FILE_NAME, "w", encoding="utf-8") as f:
             for i in editable_cart:
                 f.write(i + "\n")
+            return True
     else:    
-        print("Товар для удаления не найден")
+        return False
             
 while True:
     try:
         choose = int(input("0 - Выход\n1 - Добавить товар\n2 - Показать список товаров\n3 - Удалить товар\n> "))
     except ValueError:
-        print("Введите цифру (1, 2, 3)")
+        print("Введите цифру (0, 1, 2, 3)")
         continue
     if choose == 1:
         save_item(input("Введите наименование: "))
     elif choose == 2:
-        if len(load_items()) == 0:
+        list_of_items = load_items()
+        if len(list_of_items) == 0:
             print("Корзина пуста")
         else:
-            for i in load_items():
+            for i in list_of_items:
                 print(i)
     elif choose == 3:
-        delete_item(input("Введите точное название товара: "))
+        if delete_item(input("Введите точное название товара: ")):
+            print("Товар удален")
+        else:
+            print("Товар для удаления не найден")
     elif choose == 0:
         break
